@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Weigh-in">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Weigh-in</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f1;--panel:#fff;--ink:#14283a;--soft:#536575;--line:#d3dcdd;--accent:#1d5c73;--on:#fff;--g:#1c7c45;--a:#a86400;--r:#b92d2d}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c27;--panel:#172836;--ink:#e8eff1;--soft:#9db0bd;--line:#2c4050;--accent:#7cc3d6;--on:#0f1c27;--g:#57c785;--a:#eda73a;--r:#f27373}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom))}
+main{max-width:640px;margin:auto}
+section,details{background:var(--panel);border-radius:14px;padding:16px;margin:12px 0}
+h2{font-size:1.05rem;margin:0 0 10px}
+summary{font-weight:600;cursor:pointer}
+.big{font:700 2.8rem/1.1 ui-rounded,-apple-system,sans-serif;margin:20px 0 4px;font-variant-numeric:tabular-nums}
+.soft{color:var(--soft);font-size:.9rem}
+#status{border-left:10px solid var(--line)}
+#status.g{border-color:var(--g)}#status.a{border-color:var(--a)}#status.r{border-color:var(--r)}
+.g b{color:var(--g)}.a b{color:var(--a)}.r b{color:var(--r)}
+.row{display:flex;gap:8px;margin-bottom:10px}
+label{flex:1;font-size:.85rem;color:var(--soft);min-width:0}
+input,select,button{font:inherit;width:100%;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 8px}
+button{background:var(--accent);color:var(--on);border:0;font-weight:600}
+button.plain{background:none;color:var(--accent);border:1px solid var(--line)}
+svg{width:100%;height:auto;display:block;fill:var(--soft);font-size:11px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+td{padding:8px 2px;border-top:1px solid var(--line)}
+td button{width:44px;background:none;color:var(--soft)}
+#msg{position:sticky;top:env(safe-area-inset-top);background:var(--ink);color:var(--bg);border-radius:9px;padding:10px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<div id="msg" role="status" hidden></div>
+<div class="big" id="now">No readings yet</div>
+<div class="soft" id="move">Add your first weigh-in below.</div>
+
+<section id="status"></section>
+
+<section>
+<h2>Add a weigh-in</h2>
+<div class="row"><label>Date<input type="date" id="date"></label></div>
+<div class="row">
+<label>Stone<input type="number" id="st" inputmode="numeric" min="3" max="50"></label>
+<label>Pounds<select id="lb"></select></label>
+<label>Ounces<select id="oz"></select></label>
+</div>
+<button id="add">Save weigh-in</button>
+</section>
+
+<section><h2>Weight over time</h2><div id="chart"></div></section>
+
+<section><h2>History</h2><table id="hist"></table></section>
+
+<details>
+<summary>Goal</summary>
+<div class="row" style="margin-top:12px">
+<label>Lose (stone)<input type="number" id="gst" inputmode="numeric" min="0" value="1"></label>
+<label>and pounds<input type="number" id="glb" inputmode="numeric" min="0" max="13" value="0"></label>
+</div>
+<div class="row">
+<label>Over (months)<input type="number" id="gm" inputmode="numeric" min="1" max="60" value="6"></label>
+<label>Starting<input type="date" id="gs"></label>
+</div>
+<div class="row"><label>Amber means behind by no more than 10% of
+<select id="basis"><option value="todate">the loss planned by that week</option><option value="total">the whole goal</option></select></label></div>
+<button id="setGoal">Save goal</button>
+</details>
+
+<details>
+<summary>Email reminder</summary>
+<p class="soft">Paste your Google script address and secret. Only the date of your last weigh-in is sent, never your weight.</p>
+<div class="row"><label>Script address<input type="url" id="url"></label></div>
+<div class="row"><label>Secret<input type="text" id="key" autocapitalize="off" autocorrect="off"></label></div>
+<button id="saveRem">Save and send test email</button>
+</details>
+
+<details>
+<summary>Backup</summary>
+<p class="soft">Your readings live only on this device. Export a backup regularly.</p>
+<div class="row"><button id="exp">Export backup</button><button id="csv" class="plain">Export CSV</button></div>
+<label>Restore from a backup file<input type="file" id="imp" accept=".json,application/json"></label>
+</details>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
